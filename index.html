@@ -3,116 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لومی - دستیار دندانپزشکی</title>
+<title>لومی - دستیار هوشمند کلینیک</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    font-family: Tahoma, Arial, sans-serif;
-    background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
-    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
-  }
-  .chat {
-    width:100%; max-width:440px; height:640px; background:#fff;
-    border-radius:22px; box-shadow:0 20px 60px rgba(0,0,0,.35);
-    display:flex; flex-direction:column; overflow:hidden;
-  }
-  .head {
-    background:linear-gradient(135deg,#667eea,#764ba2); color:#fff;
-    padding:16px 18px; display:flex; align-items:center; gap:12px;
-  }
-  .ava { width:46px; height:46px; background:#fff; border-radius:50%;
-    display:flex; align-items:center; justify-content:center; font-size:26px; }
-  .head h2 { font-size:17px; }
-  .head p { font-size:12px; opacity:.92; display:flex; align-items:center; gap:6px; }
-  .dot { width:9px; height:9px; background:#2ecc71; border-radius:50%; display:inline-block; }
-  .msgs { flex:1; overflow-y:auto; padding:16px; background:#f4f6fb; }
-  .row { display:flex; margin-bottom:12px; }
-  .row.bot { justify-content:flex-start; }
-  .row.user { justify-content:flex-end; }
-  .bubble { max-width:82%; padding:11px 15px; border-radius:16px; line-height:1.8;
-    font-size:14px; word-wrap:break-word; }
-  .bot .bubble { background:#fff; border:1px solid #e3e6ef; border-top-right-radius:4px; color:#222; }
-  .user .bubble { background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; border-top-left-radius:4px; }
-  .quick { display:flex; gap:7px; padding:10px 14px; background:#fff; border-top:1px solid #eee; overflow-x:auto; }
-  .qbtn { padding:7px 12px; border:1px solid #667eea; background:#fff; color:#667eea;
-    border-radius:18px; cursor:pointer; font-size:12px; white-space:nowrap; font-family:Tahoma; }
-  .qbtn:hover { background:#667eea; color:#fff; }
-  .inp { display:flex; padding:12px; gap:8px; background:#fff; border-top:1px solid #eee; }
-  #msg { flex:1; padding:12px 15px; border:1px solid #e0e0e0; border-radius:24px;
-    outline:none; font-size:14px; font-family:Tahoma; }
-  #msg:focus { border-color:#667eea; }
-  #send { width:44px; height:44px; border-radius:50%; border:none; cursor:pointer;
-    background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; font-size:18px; }
-  .typing span { display:inline-block; width:7px; height:7px; background:#999; border-radius:50%;
-    margin:0 2px; animation:b 1.2s infinite; }
-  .typing span:nth-child(2){animation-delay:.2s} .typing span:nth-child(3){animation-delay:.4s}
-  @keyframes b { 0%,80%,100%{transform:scale(.5);opacity:.4} 40%{transform:scale(1);opacity:1} }
+:root{--c1:#6366f1;--c2:#8b5cf6;--c3:#a78bfa;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Vazirmatn,Tahoma,sans-serif;}
+body{min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;padding:16px;overflow-x:hidden;position:relative;}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;}
+body::before{width:420px;height:420px;background:var(--c1);top:-120px;right:-80px;animation:float1 14s ease-in-out infinite;}
+body::after{width:380px;height:380px;background:var(--c2);bottom:-120px;left:-80px;animation:float2 16s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,40px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-40px)}}
+.shell{position:relative;z-index:1;width:100%;max-width:460px;background:rgba(255,255,255,.08);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.18);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;height:88vh;max-height:760px;display:flex;flex-direction:column;}
+.head{background:linear-gradient(135deg,var(--c1),var(--c2));padding:18px 20px;display:flex;align-items:center;gap:14px;position:relative;}
+.head::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.25),transparent 60%);}
+.ava{width:52px;height:52px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;backdrop-filter:blur(8px);position:relative;z-index:1;}
+.head h1{color:#fff;font-size:17px;font-weight:700;position:relative;z-index:1;}
+.head p{color:rgba(255,255,255,.85);font-size:12px;margin-top:3px;display:flex;align-items:center;gap:6px;position:relative;z-index:1;}
+.dot{width:8px;height:8px;background:#34d399;border-radius:50%;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.tabs{display:flex;gap:6px;padding:12px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08);}
+.tab{flex:1;padding:11px;border:none;border-radius:14px;background:transparent;color:rgba(255,255,255,.6);font-size:13.5px;font-weight:600;cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.tab.active{background:rgba(255,255,255,.14);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2);}
+.view{flex:1;overflow-y:auto;padding:18px;display:none;}
+.view.show{display:block;animation:fade .4s;}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step-label{color:var(--c3);font-size:12px;font-weight:700;margin:6px 0 10px;letter-spacing:.3px;}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.svc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 12px;cursor:pointer;transition:.2s;text-align:center;color:#fff;}
+.svc:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);}
+.svc.sel{border-color:var(--c3);background:linear-gradient(135deg,rgba(99,102,241,.3),rgba(139,92,246,.3));box-shadow:0 6px 18px rgba(99,102,241,.3);}
+.svc .ic{font-size:24px;display:block;margin-bottom:6px;}
+.svc .nm{font-size:12.5px;font-weight:600;}
+.svc .pr{font-size:10.5px;color:rgba(255,255,255,.55);margin-top:3px;}
+.cal{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin;}
+.day{min-width:74px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 8px;text-align:center;cursor:pointer;transition:.2s;color:#fff;flex-shrink:0;}
+.day:hover{background:rgba(255,255,255,.12);}
+.day.sel{border-color:var(--c3);background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 6px 18px rgba(99,102,241,.4);}
+.day .wd{font-size:11px;opacity:.8;}
+.day .dt{font-size:13px;font-weight:700;margin:4px 0;}
+.day .av{font-size:10px;background:rgba(255,255,255,.18);border-radius:8px;padding:2px 6px;display:inline-block;}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;}
+.slot{padding:11px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;}
+.slot:hover{background:rgba(255,255,255,.12);}
+.slot.sel{background:linear-gradient(135deg,var(--c1),var(--c2));border-color:transparent;box-shadow:0 4px 14px rgba(99,102,241,.4);}
+.form{margin-top:14px;display:none;animation:fade .3s;}
+.form.show{display:block;}
+.field{margin-bottom:11px;}
+.field label{display:block;color:rgba(255,255,255,.7);font-size:12px;margin-bottom:6px;}
+.field input{width:100%;padding:13px 15px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#fff;font-size:14px;outline:none;transition:.2s;}
+.field input:focus{border-color:var(--c3);background:rgba(255,255,255,.1);}
+.summary{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.2);border-radius:14px;padding:12px 14px;color:#fff;font-size:13px;margin-bottom:12px;line-height:1.9;}
+.summary b{color:var(--c3);}
+.btn{width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 8px 22px rgba(99,102,241,.4);}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(99,102,241,.5);}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.ok{text-align:center;padding:30px 16px;animation:pop .5s;}
+@keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+.ok .ic{font-size:54px;margin-bottom:12px;}
+.ok h3{color:#34d399;font-size:18px;margin-bottom:8px;}
+.ok p{color:rgba(255,255,255,.8);font-size:13.5px;line-height:2;}
+.ok code{background:rgba(255,255,255,.12);padding:3px 8px;border-radius:8px;color:var(--c3);font-size:12px;}
+.empty{color:rgba(255,255,255,.5);text-align:center;padding:24px;font-size:13px;}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle;margin-left:6px;}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* chat */
+.msgs{display:flex;flex-direction:column;gap:12px;}
+.row{display:flex;}
+.row.bot{justify-content:flex-start;}
+.row.user{justify-content:flex-end;}
+.bub{max-width:84%;padding:12px 15px;border-radius:18px;font-size:13.5px;line-height:1.85;word-wrap:break-word;white-space:pre-wrap;animation:fade .3s;}
+.bot .bub{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);color:#fff;border-top-right-radius:6px;}
+.user .bub{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-top-left-radius:6px;box-shadow:0 4px 14px rgba(99,102,241,.3);}
+.bub strong{color:var(--c3);}
+.quick{display:flex;gap:7px;padding:10px 14px;background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.08);overflow-x:auto;}
+.q{padding:8px 13px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:20px;cursor:pointer;font-size:12px;white-space:nowrap;transition:.2s;}
+.q:hover{background:var(--c1);border-color:var(--c1);}
+.inp{display:flex;gap:8px;padding:12px 14px;background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.08);}
+.inp input{flex:1;padding:13px 16px;border-radius:24px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#fff;font-size:14px;outline:none;}
+.inp input:focus{border-color:var(--c3);}
+.send{width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-size:18px;box-shadow:0 6px 16px rgba(99,102,241,.4);}
+.tp span{display:inline-block;width:7px;height:7px;background:rgba(255,255,255,.6);border-radius:50%;margin:0 2px;animation:tb 1.2s infinite;}
+.tp span:nth-child(2){animation-delay:.2s}.tp span:nth-child(3){animation-delay:.4s}
+@keyframes tb{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+.foot{text-align:center;padding:8px;font-size:10.5px;color:rgba(255,255,255,.4);background:rgba(255,255,255,.03);}
 </style>
 </head>
 <body>
-  <div class="chat">
-    <div class="head">
-      <div class="ava">🦷</div>
-      <div><h2>لومی</h2><p><span class="dot"></span> آنلاین — آماده پاسخگویی</p></div>
-    </div>
-    <div class="msgs" id="msgs"></div>
-    <div class="quick">
-      <button class="qbtn" onclick="q('نوبت می‌خواهم')">📅 نوبت</button>
-      <button class="qbtn" onclick="q('سؤال بیمه دارم')">💳 بیمه</button>
-      <button class="qbtn" onclick="q('قیمت خدمات')">💰 قیمت</button>
-      <button class="qbtn" onclick="q('ساعات کاری')">🕐 ساعات</button>
-      <button class="qbtn" onclick="q('دندانم کنده شده')">🚨 اورژانس</button>
-    </div>
-    <div class="inp">
-      <input id="msg" placeholder="پیام خود را بنویسید..." />
-      <button id="send" onclick="go()">➤</button>
+<div class="shell">
+  <div class="head">
+    <div class="ava" id="logo">🦷</div>
+    <div><h1 id="cname">کلینیک</h1><p><span class="dot"></span><span id="csub">آنلاین — آماده پاسخگویی</span></p></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-v="book">📅 نوبت هوشمند</button>
+    <button class="tab" data-v="chat">💬 چت با لومی</button>
+  </div>
+
+  <div class="view show" id="v-book">
+    <div id="bk-body">
+      <div class="step-label">۱ — خدمت مورد نظر را انتخاب کنید</div>
+      <div class="svc-grid" id="svcGrid"></div>
+      <div id="calWrap" style="display:none">
+        <div class="step-label" style="margin-top:16px">۲ — روز را انتخاب کنید</div>
+        <div class="cal" id="cal"></div>
+        <div id="slotWrap" style="display:none">
+          <div class="step-label" style="margin-top:12px">۳ — ساعت را انتخاب کنید</div>
+          <div class="slots" id="slots"></div>
+        </div>
+        <div class="form" id="form">
+          <div class="step-label">۴ — اطلاعات شما</div>
+          <div class="summary" id="sum"></div>
+          <div class="field"><label>نام و نام خانوادگی</label><input id="fName" placeholder="مثلاً علی رضایی"></div>
+          <div class="field"><label>شماره موبایل</label><input id="fPhone" placeholder="09xxxxxxxxx" inputmode="numeric"></div>
+          <button class="btn" id="submitBtn" onclick="doBook()">ثبت نوبت ✅</button>
+        </div>
+      </div>
     </div>
   </div>
 
+  <div class="view" id="v-chat">
+    <div class="msgs" id="msgs"></div>
+  </div>
+
+  <div class="quick" id="quick" style="display:none">
+    <button class="q" onclick="cq('نوبت می‌خواهم')">📅 نوبت</button>
+    <button class="q" onclick="cq('قیمت خدمات')">💰 قیمت</button>
+    <button class="q" onclick="cq('سؤال بیمه دارم')">💳 بیمه</button>
+    <button class="q" onclick="cq('ساعات کاری')">🕐 ساعات</button>
+    <button class="q" onclick="cq('دندانم کنده شده')">🚨 اورژانس</button>
+  </div>
+  <div class="inp" id="chatInp" style="display:none">
+    <input id="msg" placeholder="پیام خود را بنویسید..." onkeydown="if(event.key==='Enter')go()">
+    <button class="send" onclick="go()">➤</button>
+  </div>
+  <div class="foot">🔒 مکالمه محرمانه • دستیار هوشمند، جایگزین پزشک نیست</div>
+</div>
+
 <script>
-const API = 'http://localhost:8000';
-const msgs = document.getElementById('msgs');
-const inp = document.getElementById('msg');
+const API=(location.protocol==='file:')?'http://localhost:8000':'';
+const P=new URLSearchParams(location.search);
+const NAME=P.get('name')||'کلینیک دندانپزشکی دکتر احمدی';
+const PHONE=P.get('phone')||'021-88776655';
+const EMOJI=P.get('emoji')||'🦷';
+const COL=P.get('color')||'6366f1';
+const COL2=P.get('color2')||'8b5cf6';
+document.documentElement.style.setProperty('--c1','#'+COL);
+document.documentElement.style.setProperty('--c2','#'+COL2);
+document.documentElement.style.setProperty('--c3','#'+COL2);
+document.getElementById('cname').textContent=NAME;
+document.getElementById('logo').textContent=EMOJI;
+document.title='لومی - '+NAME;
 
-// تبدیل متن ایجنت به HTML زیبا (بولد + خط جدید)
-function fmt(t){
-  t = t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  t = t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
-  t = t.replace(/\n/g,'<br>');
-  return t;
-}
-function add(text, who){
-  const r = document.createElement('div');
-  r.className = 'row '+who;
-  r.innerHTML = '<div class="bubble">'+fmt(text)+'</div>';
-  msgs.appendChild(r); msgs.scrollTop = msgs.scrollHeight;
-  return r;
-}
-function typing(){
-  const r = document.createElement('div');
-  r.className='row bot'; r.id='tp';
-  r.innerHTML='<div class="bubble typing"><span></span><span></span><span></span></div>';
-  msgs.appendChild(r); msgs.scrollTop=msgs.scrollHeight;
-}
-function untyping(){ const t=document.getElementById('tp'); if(t) t.remove(); }
+let SERVICES=[],selSvc=null,selDay=null,selSlot=null,calData=[];
 
-async function go(){
-  const m = inp.value.trim(); if(!m) return;
-  add(m,'user'); inp.value=''; typing();
-  try{
-    const res = await fetch(API+'/chat',{
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({message:m, session_id:'web'})
-    });
-    const data = await res.json();
-    untyping(); add(data.response,'bot');
-  }catch(e){ untyping(); add('❌ خطا در اتصال به سرور. مطمئن شو python main.py باز است.','bot'); }
-}
-function q(t){ inp.value=t; go(); }
-inp.addEventListener('keypress', e=>{ if(e.key==='Enter') go(); });
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`(.+?)`/g,'<code>$1</code>');}
 
-// پیام خوش‌آمد
-add('سلام! 👋 من **لومی**، دستیار هوشمند کلینیک دندانپزشکی هستم.\n\nچطور می‌تونم کمکتون کنم؟','bot');
+// tabs
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById('v-book').classList.toggle('show',t.dataset.v==='book');
+  document.getElementById('v-chat').classList.toggle('show',t.dataset.v==='chat');
+  document.getElementById('quick').style.display=t.dataset.v==='chat'?'flex':'none';
+  document.getElementById('chatInp').style.display=t.dataset.v==='chat'?'flex':'none';
+});
+
+// load services
+fetch(API+'/services').then(r=>r.json()).then(d=>{
+  SERVICES=d.services;
+  const g=document.getElementById('svcGrid');
+  g.innerHTML=SERVICES.map(s=>'<div class="svc" data-id="'+s.id+'" onclick="pickSvc(this,\''+s.id+'\')"><span class="ic">'+s.icon+'</span><span class="nm">'+s.name+'</span><span class="pr">'+s.price+' تومان</span></div>').join('');
+});
+
+function pickSvc(el,id){
+  selSvc=id;selDay=null;selSlot=null;
+  document.querySelectorAll('.svc').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('calWrap').style.display='block';
+  document.getElementById('slotWrap').style.display='none';
+  document.getElementById('form').classList.remove('show');
+  document.getElementById('cal').innerHTML='<div class="empty"><span class="spin"></span> در حال بارگذاری تقویم...</div>';
+  fetch(API+'/slots?service='+id).then(r=>r.json()).then(d=>{
+    calData=d.days;
+    if(!calData.length){document.getElementById('cal').innerHTML='<div class="empty">متأسفانه روزی با نوبت خالی پیدا نشد. لطفاً با '+PHONE+' تماس بگیرید.</div>';return;}
+    document.getElementById('cal').innerHTML=calData.map((day,i)=>'<div class="day" data-i="'+i+'" onclick="pickDay(this,'+i+')"><div class="wd">'+day.weekday_fa+'</div><div class="dt">'+(day.date_sh||day.date)+'</div><div class="av">'+day.available+' نوبت</div></div>').join('');
+  }).catch(()=>{document.getElementById('cal').innerHTML='<div class="empty">خطا در اتصال به سرور.</div>';});
+}
+
+function pickDay(el,i){
+  selDay=calData[i];selSlot=null;
+  document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('slotWrap').style.display='block';
+  document.getElementById('form').classList.remove('show');
+  document.getElementById('slots').innerHTML=selDay.slots.map(s=>'<div class="slot" data-t="'+s.time+'" onclick="pickSlot(this,\''+s.time+'\')">'+s.label+'</div>').join('');
+}
+
+function pickSlot(el,t){
+  selSlot=t;
+  document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  const svc=SERVICES.find(s=>s.id===selSvc);
+  document.getElementById('sum').innerHTML='🦷 خدمت: <b>'+svc.name+'</b><br>📅 روز: <b>'+selDay.weekday_fa+' '+(selDay.date_sh||selDay.date)+'</b><br>🕐 ساعت: <b>'+selDay.slots.find(x=>x.time===t).label+'</b>';
+  document.getElementById('form').classList.add('show');
+}
+
+function doBook(){
+  const nm=document.getElementById('fName').value.trim();
+  const ph=document.getElementById('fPhone').value.trim();
+  if(!nm||!ph){alert('لطفاً نام و موبایل را وارد کنید.');return;}
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true;btn.innerHTML='<span class="spin"></span> در حال ثبت...';
+  fetch(API+'/book',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:nm,phone:ph,service:selSvc,datetime:selDay.date+' '+selSlot})})
+  .then(r=>r.json()).then(d=>{
+    if(d.success){
+      document.getElementById('bk-body').innerHTML='<div class="ok"><div class="ic">🎉</div><h3>نوبت شما ثبت شد!</h3><p>شماره نوبت: <code>'+d.booking.id+'</code><br>👤 '+d.booking.name+'<br>🦷 '+d.booking.service_name+'<br>📅 '+selDay.weekday_fa+' '+(selDay.date_sh||selDay.date)+'<br>🕐 '+selDay.slots.find(x=>x.time===selSlot).label+'</p><button class="btn" style="margin-top:16px" onclick="location.reload()">نوبت دیگر ➕</button></div>';
+    }else{alert('خطا: '+(d.detail||''));btn.disabled=false;btn.innerHTML='ثبت نوبت ✅';}
+  }).catch(()=>{alert('خطا در اتصال به سرور.');btn.disabled=false;btn.innerHTML='ثبت نوبت ✅';});
+}
+
+// chat
+const msgs=document.getElementById('msgs');
+function addM(text,who){const r=document.createElement('div');r.className='row '+who;r.innerHTML='<div class="bub">'+fmt(text)+'</div>';msgs.appendChild(r);msgs.parentElement.scrollTop=99999;}
+function tpOn(){const r=document.createElement('div');r.className='row bot';r.id='tp';r.innerHTML='<div class="bub tp"><span></span><span></span><span></span></div>';msgs.appendChild(r);}
+function tpOff(){const t=document.getElementById('tp');if(t)t.remove();}
+async function go(){const m=document.getElementById('msg').value.trim();if(!m)return;addM(m,'user');document.getElementById('msg').value='';tpOn();
+  try{const res=await fetch(API+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m,session_id:'web'})});const d=await res.json();tpOff();addM(d.response,'bot');}
+  catch(e){tpOff();addM('❌ خطا در اتصال به سرور. لطفاً با '+PHONE+' تماس بگیرید.','bot');}}
+function cq(t){document.getElementById('msg').value=t;go();}
+addM('سلام! 👋 من **لومی**، دستیار هوشمند '+NAME+' هستم.\n\nبرای نوبت، تب «📅 نوبت هوشمند» را بزنید، یا هر سؤالی دارید اینجا بپرسید.','bot');
 </script>
 </body>
 </html>
